@@ -16,6 +16,10 @@ client/dist/
 .vscode/
 .idea/
 
+# SAM
+.aws-sam/
+samconfig.toml
+
 # OS
 .DS_Store
 Thumbs.db

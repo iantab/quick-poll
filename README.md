@@ -4,26 +4,21 @@ Create shareable polls, vote, and view results with live bar charts.
 
 ## Stack
 
-- **Frontend** — React + TypeScript + Vite (in `client/`)
-- **Backend** — Go net/http (in `server/`)
-- **Database** — PostgreSQL 16
-- **Hosting** — AWS Amplify
+- **Frontend** — React + TypeScript + Vite (in `client/`), hosted on AWS Amplify
+- **Backend** — Go net/http (in `server/`), deployed as AWS Lambda via SAM
+- **Database** — PostgreSQL on [Neon](https://neon.tech/)
 
 ## Prerequisites
 
 - [Go](https://go.dev/) 1.22+
 - [Bun](https://bun.sh/)
-- [Docker](https://www.docker.com/) (for PostgreSQL)
+- [Docker](https://www.docker.com/) (for local PostgreSQL)
+- [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html) (for deployment)
 
-## Getting Started
+## Local Development
 
-1. **Copy the env file** and fill in your values:
+1. **Create a `.env` file** in the project root:
 
-   ```
-   cp .env.example .env
-   ```
-
-   Required variables:
    ```
    DATABASE_URL=postgres://user:password@localhost:5432/quickpoll?sslmode=disable
    POSTGRES_USER=user
@@ -54,7 +49,40 @@ Create shareable polls, vote, and view results with live bar charts.
    bun run dev
    ```
 
-   The app starts on `http://localhost:5173`.
+   The app starts on `http://localhost:5173`. The Vite dev server proxies `/api` requests to the backend.
+
+## Deploying
+
+### Backend (AWS Lambda + SAM)
+
+1. **Build and deploy:**
+
+   ```
+   sam build
+   sam deploy --guided
+   ```
+
+   SAM will prompt you for a stack name and the `DatabaseURL` parameter (your Neon connection string).
+
+2. After deployment, SAM outputs the **Function URL** — this is your API endpoint.
+
+### Frontend (AWS Amplify)
+
+1. Push the repo to GitHub and connect it to Amplify.
+
+2. Set the build settings in Amplify:
+   - **Base directory:** `client`
+   - **Build command:** `bun run build`
+   - **Output directory:** `dist`
+
+3. Add a rewrite rule in Amplify (Hosting > Rewrites and redirects):
+
+   | Source | Target | Type |
+   |--------|--------|------|
+   | `/api/<*>` | `<your-function-url>/api/<*>` | 200 (Rewrite) |
+   | `/<*>` | `/index.html` | 200 (Rewrite) |
+
+   The first rule proxies API calls to Lambda. The second enables client-side routing.
 
 ## API Endpoints
 
@@ -64,12 +92,3 @@ Create shareable polls, vote, and view results with live bar charts.
 | GET | `/api/polls/:slug` | Get a poll |
 | POST | `/api/polls/:slug/vote` | Cast a vote |
 | GET | `/api/polls/:slug/results` | Get poll results |
-
-## Production Build
-
-```
-cd client
-bun run build
-```
-
-The static output in `client/dist/` can be deployed to any static host. The backend serves the API and the frontend is served separately (e.g. via Amplify).

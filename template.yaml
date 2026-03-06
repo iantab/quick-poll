@@ -1,0 +1,36 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Quick Poll API
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 128
+
+Resources:
+  QuickPollFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: makefile
+    Properties:
+      Handler: bootstrap
+      Runtime: provided.al2023
+      Architectures:
+        - x86_64
+      CodeUri: server/
+      FunctionUrlConfig:
+        AuthType: NONE
+      Environment:
+        Variables:
+          DATABASE_URL: !Ref DatabaseURL
+
+Parameters:
+  DatabaseURL:
+    Type: String
+    Description: Neon PostgreSQL connection string
+    NoEcho: true
+
+Outputs:
+  ApiUrl:
+    Description: Function URL for the API
+    Value: !GetAtt QuickPollFunctionUrl.FunctionUrl

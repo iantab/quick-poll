@@ -9,6 +9,8 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/aws/aws-lambda-go/lambda"
+	"github.com/awslabs/aws-lambda-go-api-proxy/httpadapter"
 	"github.com/joho/godotenv"
 
 	"quick-poll/db"
@@ -23,11 +25,6 @@ func main() {
 	databaseURL := os.Getenv("DATABASE_URL")
 	if databaseURL == "" {
 		log.Fatal("DATABASE_URL is required")
-	}
-
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8080"
 	}
 
 	ctx := context.Background()
@@ -56,6 +53,18 @@ func main() {
 	h = rateLimiter.Middleware(h)
 	h = middleware.CORS(h)
 	h = middleware.Logging(h)
+
+	// Lambda mode: wrap the handler with the Lambda adapter
+	if os.Getenv("AWS_LAMBDA_FUNCTION_NAME") != "" {
+		lambda.Start(httpadapter.NewV2(h).ProxyWithContext)
+		return
+	}
+
+	// Local mode: run as a normal HTTP server
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
 
 	srv := &http.Server{
 		Addr:         ":" + port,
