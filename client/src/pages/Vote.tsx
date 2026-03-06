@@ -47,7 +47,9 @@ export default function Vote() {
       <div className="card">
         <h2>Poll not found</h2>
         <p>This poll doesn't exist or may have been removed.</p>
-        <Link to="/" className="btn">Create a Poll</Link>
+        <Link to="/" className="btn">
+          Create a Poll
+        </Link>
       </div>
     );
   }
@@ -57,13 +59,19 @@ export default function Vote() {
       <div className="card">
         <h2>Error</h2>
         <p className="error">{error}</p>
-        <Link to="/" className="btn">Go Home</Link>
+        <Link to="/" className="btn">
+          Go Home
+        </Link>
       </div>
     );
   }
 
   if (!poll) {
-    return <div className="card"><p>Loading...</p></div>;
+    return (
+      <div className="card">
+        <p>Loading...</p>
+      </div>
+    );
   }
 
   return (

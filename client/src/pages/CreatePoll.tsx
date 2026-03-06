@@ -102,14 +102,22 @@ export default function CreatePoll() {
               placeholder={`Option ${i + 1}`}
             />
             {options.length > 2 && (
-              <button type="button" className="btn-icon" onClick={() => removeOption(i)}>
+              <button
+                type="button"
+                className="btn-icon"
+                onClick={() => removeOption(i)}
+              >
                 &times;
               </button>
             )}
           </div>
         ))}
         {options.length < 20 && (
-          <button type="button" className="btn btn-secondary" onClick={addOption}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={addOption}
+          >
             + Add Option
           </button>
         )}

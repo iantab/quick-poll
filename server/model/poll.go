@@ -44,10 +44,10 @@ type OptionResponse struct {
 }
 
 type ResultsResponse struct {
-	Slug       string               `json:"slug"`
-	Question   string               `json:"question"`
+	Slug       string                 `json:"slug"`
+	Question   string                 `json:"question"`
 	Options    []OptionResultResponse `json:"options"`
-	TotalVotes int64                `json:"total_votes"`
+	TotalVotes int64                  `json:"total_votes"`
 }
 
 type OptionResultResponse struct {

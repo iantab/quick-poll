@@ -28,7 +28,9 @@ export default function Results() {
       <div className="card">
         <h2>Poll not found</h2>
         <p>This poll doesn't exist or may have been removed.</p>
-        <Link to="/" className="btn">Create a Poll</Link>
+        <Link to="/" className="btn">
+          Create a Poll
+        </Link>
       </div>
     );
   }
@@ -38,13 +40,19 @@ export default function Results() {
       <div className="card">
         <h2>Error</h2>
         <p className="error">{error}</p>
-        <Link to="/" className="btn">Go Home</Link>
+        <Link to="/" className="btn">
+          Go Home
+        </Link>
       </div>
     );
   }
 
   if (!results) {
-    return <div className="card"><p>Loading...</p></div>;
+    return (
+      <div className="card">
+        <p>Loading...</p>
+      </div>
+    );
   }
 
   const maxVotes = Math.max(...results.options.map((o) => o.vote_count), 1);
@@ -53,23 +61,23 @@ export default function Results() {
   return (
     <div className="card results-card">
       <h2>{results.question}</h2>
-      <p className="total-votes">{results.total_votes} total vote{results.total_votes !== 1 ? "s" : ""}</p>
+      <p className="total-votes">
+        {results.total_votes} total vote{results.total_votes !== 1 ? "s" : ""}
+      </p>
 
       <div className="bar-chart">
         {results.options.map((opt) => {
-          const pct = results.total_votes > 0
-            ? Math.round((opt.vote_count / results.total_votes) * 100)
-            : 0;
+          const pct =
+            results.total_votes > 0
+              ? Math.round((opt.vote_count / results.total_votes) * 100)
+              : 0;
           const barWidth = (opt.vote_count / maxVotes) * 100;
 
           return (
             <div key={opt.id} className="bar-row">
               <span className="bar-label">{opt.text}</span>
               <div className="bar-track">
-                <div
-                  className="bar-fill"
-                  style={{ width: `${barWidth}%` }}
-                />
+                <div className="bar-fill" style={{ width: `${barWidth}%` }} />
               </div>
               <span className="bar-value">
                 {opt.vote_count} ({pct}%)
@@ -90,7 +98,9 @@ export default function Results() {
         >
           {copied ? "Copied!" : "Copy Poll Link"}
         </button>
-        <Link to="/" className="btn">Create New Poll</Link>
+        <Link to="/" className="btn">
+          Create New Poll
+        </Link>
       </div>
     </div>
   );

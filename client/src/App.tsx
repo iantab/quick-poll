@@ -1,14 +1,16 @@
-import { Routes, Route } from 'react-router'
-import CreatePoll from './pages/CreatePoll'
-import Vote from './pages/Vote'
-import Results from './pages/Results'
-import NotFound from './pages/NotFound'
+import { Routes, Route } from "react-router";
+import CreatePoll from "./pages/CreatePoll";
+import Vote from "./pages/Vote";
+import Results from "./pages/Results";
+import NotFound from "./pages/NotFound";
 
 export default function App() {
   return (
     <div className="container">
       <header>
-        <a href="/" className="logo">Quick Poll</a>
+        <a href="/" className="logo">
+          Quick Poll
+        </a>
       </header>
       <main>
         <Routes>
@@ -19,5 +21,5 @@ export default function App() {
         </Routes>
       </main>
     </div>
-  )
+  );
 }

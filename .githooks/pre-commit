@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Format staged Go files
+GO_FILES=$(git diff --cached --name-only --diff-filter=ACM -- '*.go')
+if [ -n "$GO_FILES" ]; then
+  echo "Formatting Go files..."
+  for file in $GO_FILES; do
+    gofmt -w "$file"
+    git add "$file"
+  done
+fi
+
+# Format staged frontend files
+CLIENT_FILES=$(git diff --cached --name-only --diff-filter=ACM -- 'client/src/**/*.ts' 'client/src/**/*.tsx' 'client/src/**/*.css')
+if [ -n "$CLIENT_FILES" ]; then
+  echo "Formatting frontend files..."
+  for file in $CLIENT_FILES; do
+    npx --prefix client prettier --write "$file"
+    git add "$file"
+  done
+fi
