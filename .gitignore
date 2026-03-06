@@ -1,7 +1,21 @@
 .env
+
+# Go
 *.exe
 *.exe~
 *.dll
 *.so
 *.dylib
 __debug_bin*
+
+# Node / Bun
+node_modules/
+client/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
